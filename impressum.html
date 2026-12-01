@@ -19,18 +19,14 @@
 
   <!-- Header -->
 <header class="site-header">
-  <a href="/" class="site-title">Andrii Muzhytskyi Art</a>
+  <a href="/" class="back-link" data-back><i class="ri-arrow-left-line"></i> Back</a>
 
   <div class="header-right">
-    <!-- Tracker -->
-    <div data-include="/includes/tracker.html"></div>
-
     <button type="button" class="header-menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
       <i class="ri-more-2-fill"></i>
     </button>
 
     <div data-include="/includes/menu.html"></div>
-
   </div>
 </header>
 
@@ -54,14 +50,12 @@
           sowie freischaffende künstlerische Tätigkeit (Malerei und digitale Illustration)
         </p>
         <p><strong>Zuständiges Finanzamt:</strong> Finanzamt Dortmund-West</p>
-        <p><strong>Steuernummer:</strong> 317/5137/5663</p>
+        <p><strong>USt-IdNr.:</strong> DE461317339</p>
         <p><strong>Umsatzsteuer:</strong> Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
       </div>
     </section>
   </div>
 
-  <!-- Links -->
-  <div data-include="/includes/links.html"></div>
 
   <!-- Footer -->
   <div data-include="/includes/footer-amart.html"></div>
@@ -125,8 +119,20 @@
       }
     </script>
 
-    <!-- Process Journal -->
-    <script src="/js/journal.js"></script>
+
+
+    <!-- Back link -->
+    <script>
+      document.querySelectorAll("[data-back]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const ref = document.referrer;
+          if (ref && new URL(ref).origin === location.origin && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        });
+      });
+    </script>
 
     <!-- Menu -->
     <script>
@@ -149,44 +155,6 @@
       const menu = document.getElementById("header-menu");
       if (menu) menu.classList.remove("open");
     }
-  });
-</script>
-
-    <!-- Tracker data update -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    function updateTracker() {
-      fetch("data/journal.json")
-        .then(response => {
-          if (!response.ok) throw new Error("Network response was not ok");
-          return response.json();
-        })
-        .then(data => {
-          const totalAmount = data.reduce((sum, item) => {
-            if (!item.amount) return sum;
-            const numeric = Number(String(item.amount).replace(/[^\d]/g, ""));
-            return sum + (isNaN(numeric) ? 0 : numeric);
-          }, 0);
-
-          const totalXP = data.reduce((sum, item) => {
-            const xp = Number(item.xp);
-            return sum + (isNaN(xp) ? 0 : xp);
-          }, 0);
-
-          const amountEl = document.querySelector(".tracker-left .tracker-value");
-          const xpEl = document.querySelector(".tracker-right .tracker-value");
-
-          if (amountEl) amountEl.textContent = totalAmount.toLocaleString("de-DE");
-          if (xpEl) xpEl.textContent = totalXP;
-        })
-        .catch(err => console.error("Failed to load journal.json:", err));
-    }
-    const checkInterval = setInterval(() => {
-      if (document.querySelector(".tracker-left .tracker-value")) {
-        updateTracker();
-        clearInterval(checkInterval);
-      }
-    }, 100);
   });
 </script>
 

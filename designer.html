@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrii Muzhytskyi Design</title>
+
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" href="profile.png" as="image" />
+  <link rel="prefetch" href="/" />
+
+  <!-- Remixicon -->
+  <link rel="stylesheet" href="/fonts/remixicon/remixicon.css" />
+
+  <script src="js/include.js" defer></script>
+</head>
+
+  <body class="loading">
+
+<!-- Header -->
+<header class="site-header site-header--switch">
+  <a href="/" class="site-title site-logo" aria-label="andriimuzhytskyi.art — Home"><img src="favicon.png" alt="" width="24" height="24" /></a>
+
+  <!-- Painter / Designer switch -->
+  <div class="page-switch-wrap">
+    <nav class="page-switch" aria-label="Section">
+      <a href="/" class="page-switch-item">Painter</a>
+      <img src="profile.png" class="page-switch-photo" alt="" width="30" height="30" />
+      <a href="/designer.html" class="page-switch-item is-active" aria-current="page">Designer</a>
+    </nav>
+  </div>
+
+  <div class="header-right">
+    <button type="button" class="header-menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+      <i class="ri-more-2-fill"></i>
+    </button>
+
+    <div data-include="/includes/menu.html"></div>
+
+  </div>
+</header>
+
+    <!-- Process Journal -->
+
+      <section class="process-journal">
+        <div class="plate-journal">
+          <div id="journal-container" data-src="/data/design-journal.json"></div>
+          <button id="load-more" class="load-more-btn">Load more</button>
+        </div>
+      </section>
+
+    <div class="container">
+
+      <!-- About me -->
+      <div id="about-me"></div>
+
+      <div class="plate-about">
+        <div class="about-wrapper">
+          <div class="about-photo"><img src="profile.png" alt="Andrii Muzhytskyi" /></div>
+
+          <div class="about-text">
+            <h4 class="about-title">UX/UI · Fintech &amp; SaaS · Design systems · Graphics</h4>
+            <div class="about-preview">
+
+              <p class="about-paragraph">
+            I am <strong>Andrii Muzhytskyi</strong>, a UX/UI designer working on fintech and SaaS products,
+            where usability, logic, and visual clarity meet.
+            </p>
+            <p class="about-paragraph">I also build design systems and create graphic design: clear structure,
+            consistent interfaces, and no visual noise, where the user always comes first.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="social-body">
+
+        <!-- PORTFOLIO -->
+        <div class="social-row">
+          <span class="section-heading">PORTFOLIO</span>
+
+          <div class="social-links">
+
+            <a href="https://www.behance.net/andrii_digital" class="behance">
+              <i class="ri-behance-fill"></i> Behance
+            </a>
+
+            <a href="https://dribbble.com/andrii_digital" class="dribbble">
+              <i class="ri-dribbble-fill"></i> Dribbble
+            </a>
+
+          </div>
+        </div>
+
+        <hr class="dashed-line" />
+
+        <!-- FREELANCE -->
+        <div class="social-row">
+          <span class="section-heading">FREELANCE</span>
+
+          <div class="social-links">
+
+            <a href="https://www.upwork.com/freelancers/~01de50e23c677bbae4" class="upwork">
+              <i class="ri-upwork-fill"></i> Upwork
+            </a>
+
+            <!-- HIDDEN until profiles are ready (TODO: link + icon for each)
+            <a href="#" class="designs99">
+              <i class="ri-question-fill"></i> 99designs
+            </a>
+
+            <a href="#" class="designenlassen">
+              <i class="ri-question-fill"></i> Designenlassen
+            </a>
+
+            <a href="#" class="malt">
+              <i class="ri-question-fill"></i> Malt
+            </a>
+
+            <a href="#" class="contra">
+              <i class="ri-question-fill"></i> Contra
+            </a>
+            -->
+
+            <a href="https://freelancehunt.com/freelancer/AndriiDesigner.html" class="freelancehunt">
+              <!-- icon: gallery/freelancehunt.svg, inlined so it takes the link colour -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 162.46 162.53" fill="currentColor" aria-hidden="true"><path d="M71.38 93.1a14.75 14.75 0 0 0 19.7 0V69.5a14.72 14.72 0 0 0-19.7 0zm9.85-53.64a41.76 41.76 0 0 0-29.56 12.26l13.9 13.92a22.14 22.14 0 0 1 31.31 0l13.92-13.92a41.74 41.74 0 0 0-29.58-12.26zM96.9 97a22.13 22.13 0 0 1-31.31 0l-13.9 13.88a41.8 41.8 0 0 0 59.14 0zm-15.7 65.53a20.88 20.88 0 0 0-14.38-21.42h-.08a61.62 61.62 0 0 1-46-49.94h40.8a21.26 21.26 0 0 1 0-19.7H20.7a61.37 61.37 0 0 1 92.43-42.78h0a19.64 19.64 0 0 0 25.6-4.77A81.23 81.23 0 1 0 81.2 162.53z"/></svg>
+              Freelancehunt
+            </a>
+
+          </div>
+        </div>
+
+        <hr class="dashed-line" />
+
+        <!-- CONNECT -->
+        <div class="social-row">
+          <span class="section-heading">CONNECT</span>
+
+          <div class="social-links">
+
+            <a href="https://www.linkedin.com/in/andriimuzhytskyi/" class="linkedin">
+              <i class="ri-linkedin-fill"></i> LinkedIn
+            </a>
+
+            <a href="mailto:andriimuzhytskyi@gmail.com" class="email">
+              <i class="ri-mail-fill"></i> Email
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div data-include="/includes/footer-amart.html"></div>
+
+      <!-- Cookie and Banner -->
+      <div id="cookie-banner">
+        <h3><i class="fa-solid fa-cookie-bite"></i>Cookies & Analytics</h3>
+        <p>
+          We use cookies to enhance your experience. Accept essential and
+          analytics cookies. Some data may be transferred to third countries
+          (e.g. the USA).
+        </p>
+        <button class="btn" onclick="setCookieConsent('accepted')">
+          Accept
+        </button>
+        <button class="btn reject" onclick="setCookieConsent('rejected')">
+          Reject
+        </button>
+      </div>
+    </div>
+
+    <!-- Script Cookie and Banner -->
+    <script>
+      const banner = document.getElementById("cookie-banner");
+      const consent = localStorage.getItem("cookieConsent");
+
+      if (!consent && banner) {
+        banner.style.display = "block";
+      } else if (consent === "accepted") {
+        loadGoogleAnalytics();
+      }
+
+      window.setCookieConsent = function (value) {
+        localStorage.setItem("cookieConsent", value);
+        if (banner) banner.style.display = "none";
+
+        if (value === "accepted") {
+          loadGoogleAnalytics();
+        }
+      };
+
+      function loadGoogleAnalytics() {
+        if (window.gaLoaded) return;
+        window.gaLoaded = true;
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-2TP6MJ447Y";
+        document.head.appendChild(script);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+
+        gtag("js", new Date());
+        gtag("config", "G-2TP6MJ447Y");
+      }
+    </script>
+    <!-- Process Journal -->
+    <script src="/js/journal.js"></script>
+
+    <!-- Menu -->
+    <script>
+  document.addEventListener("click", (e) => {
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("header-menu");
+    if (!btn || !menu) return;
+
+    if (btn.contains(e.target)) {
+      const open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    } else if (!menu.contains(e.target)) {
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const menu = document.getElementById("header-menu");
+      if (menu) menu.classList.remove("open");
+    }
+  });
+</script>
+
+  </body>
+</html>

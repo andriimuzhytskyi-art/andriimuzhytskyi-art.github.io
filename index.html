@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preload" href="profile.png" as="image" />
+  <link rel="prefetch" href="/designer.html" />
 
   <!-- Remixicon -->
   <link rel="stylesheet" href="/fonts/remixicon/remixicon.css" />
@@ -18,13 +19,19 @@
   <body class="loading">
 
 <!-- Header -->
-<header class="site-header">
-  <a href="/" class="site-title">Andrii Muzhytskyi Art</a>
+<header class="site-header site-header--switch">
+  <a href="/" class="site-title site-logo" aria-label="andriimuzhytskyi.art — Home"><img src="favicon.png" alt="" width="24" height="24" /></a>
+
+  <!-- Painter / Designer switch -->
+  <div class="page-switch-wrap">
+    <nav class="page-switch" aria-label="Section">
+      <a href="/" class="page-switch-item is-active" aria-current="page">Painter</a>
+      <img src="profile.png" class="page-switch-photo" alt="" width="30" height="30" />
+      <a href="/designer.html" class="page-switch-item">Designer</a>
+    </nav>
+  </div>
 
   <div class="header-right">
-    <!-- Tracker -->
-    <div data-include="/includes/tracker.html"></div>
-
     <button type="button" class="header-menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
       <i class="ri-more-2-fill"></i>
     </button>
@@ -108,6 +115,7 @@
           <div class="about-photo"><img src="profile.png" alt="Andrii Muzhytskyi" /></div>
           
           <div class="about-text">
+            <h4 class="about-title">Oil &amp; digital painting · Photography</h4>
             <!-- always visible -->
             <div class="about-preview">
 
@@ -117,6 +125,8 @@
             </p>
             <p class="about-paragraph"> I work with minimalism, symbolism,
             and surrealism: complex ideas in simple forms, with no visual noise, where the idea always comes first.</p>
+            <p class="about-paragraph">I also photograph nature to study its color harmonies,
+            which then find their way into my paintings.</p>
             </div>
           </div>
           
@@ -215,42 +225,5 @@
   });
 </script>
 
-    <!-- Tracker data update -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    function updateTracker() {
-      fetch("data/journal.json")
-        .then(response => {
-          if (!response.ok) throw new Error("Network response was not ok");
-          return response.json();
-        })
-        .then(data => {
-          const totalAmount = data.reduce((sum, item) => {
-            if (!item.amount) return sum;
-            const numeric = Number(String(item.amount).replace(/[^\d]/g, ""));
-            return sum + (isNaN(numeric) ? 0 : numeric);
-          }, 0);
-
-          const totalXP = data.reduce((sum, item) => {
-            const xp = Number(item.xp);
-            return sum + (isNaN(xp) ? 0 : xp);
-          }, 0);
-
-          const amountEl = document.querySelector(".tracker-left .tracker-value");
-          const xpEl = document.querySelector(".tracker-right .tracker-value");
-
-          if (amountEl) amountEl.textContent = totalAmount.toLocaleString("de-DE");
-          if (xpEl) xpEl.textContent = totalXP;
-        })
-        .catch(err => console.error("Failed to load journal.json:", err));
-    }
-    const checkInterval = setInterval(() => {
-      if (document.querySelector(".tracker-left .tracker-value")) {
-        updateTracker();
-        clearInterval(checkInterval);
-      }
-    }, 100);
-  });
-</script>
   </body>
 </html>

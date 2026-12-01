@@ -19,11 +19,9 @@
 
   <!-- Header -->
   <header class="site-header">
-    <a href="/" class="site-title">Andrii Muzhytskyi Art</a>
+    <a href="/" class="back-link" data-back><i class="ri-arrow-left-line"></i> Back</a>
 
     <div class="header-right">
-      <!-- Tracker -->
-      <div data-include="/includes/tracker.html"></div>
 
       <button type="button" class="header-menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
         <i class="ri-more-2-fill"></i>
@@ -139,9 +137,6 @@
     </div>
   </div>
 
-  <!-- Links -->
-  <div data-include="/includes/links.html"></div>
-
   <!-- Footer -->
   <div data-include="/includes/footer-amart.html"></div>
 
@@ -219,49 +214,6 @@
     });
   </script>
 
-  <!-- Tracker data update -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      function updateTracker() {
-        fetch("/data/journal.json")
-          .then(r => {
-            if (!r.ok) throw new Error("Network response was not ok");
-            return r.json();
-          })
-          .then(data => {
-            const totalAmount = data.reduce((sum, item) => {
-              if (!item.amount) return sum;
-              const n = Number(String(item.amount).replace(/[^\d]/g, ""));
-              return sum + (isNaN(n) ? 0 : n);
-            }, 0);
-
-            const totalXP = data.reduce((sum, item) => {
-              const xp = Number(item.xp);
-              return sum + (isNaN(xp) ? 0 : xp);
-            }, 0);
-
-            const amountEl = document.querySelector(".tracker-left .tracker-value");
-            const xpEl = document.querySelector(".tracker-right .tracker-value");
-
-            if (amountEl) amountEl.textContent = totalAmount.toLocaleString("de-DE");
-            if (xpEl) xpEl.textContent = totalXP;
-          })
-          .catch(err => console.error("Failed to load journal.json:", err));
-      }
-
-      let tries = 0;
-      const checkInterval = setInterval(() => {
-        tries++;
-        if (document.querySelector(".tracker-left .tracker-value")) {
-          updateTracker();
-          clearInterval(checkInterval);
-        } else if (tries > 50) {
-          clearInterval(checkInterval);
-        }
-      }, 100);
-    });
-  </script>
-
   <!-- QR-CODE -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
@@ -327,5 +279,18 @@
       document.body.classList.add('loaded');
     });
   </script>
+  <!-- Back link -->
+  <script>
+    document.querySelectorAll("[data-back]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const ref = document.referrer;
+        if (ref && new URL(ref).origin === location.origin && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>

@@ -5,7 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function loadJournal() {
     try {
-      const res = await fetch('/data/journal.json'); 
+      const container = document.getElementById('journal-container');
+      const src = container.dataset.src || '/data/journal.json';
+      const res = await fetch(src);
       if (!res.ok) throw new Error('Failed to load JSON');
       entries = await res.json();
       showNextEntries();
@@ -27,10 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const metaParts = [
         `<span>${entry.date}</span>`,
-        `<span>XP ${entry.xp}</span>`,
+        entry.xp != null && entry.xp !== '' ? `<a class="xp-link" href="/artist-and-experience-value-tracker.html">XP ${entry.xp}</a>` : '',
         entry.amount ? `<span>${entry.amount}</span>` : '',
         entry.youtube ? `<button type="button" class="vid-link yt" data-yt="${entry.youtube}"><i class="ri-youtube-fill"></i> Video</button>` : '',
-        entry.tiktok ? `<a class="vid-link tt" href="${entry.tiktok}" target="_blank" rel="noopener"><i class="ri-tiktok-fill"></i> Video</a>` : ''
+        entry.tiktok ? `<a class="vid-link tt" href="${entry.tiktok}" target="_blank" rel="noopener"><i class="ri-tiktok-fill"></i> Video</a>` : '',
+        entry.platform ? platformLink(entry) : '',
+        entry.note ? `<span>${entry.note}</span>` : ''
       ].filter(Boolean);
 
       const ytId = entry.youtube ? getYouTubeId(entry.youtube) : null;
@@ -65,6 +69,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadMoreBtn = document.getElementById('load-more');
   if (loadMoreBtn) loadMoreBtn.addEventListener('click', showNextEntries);
+
+  // Link to the work on a platform (e.g. Freelancehunt); icon is optional
+  function platformLink(entry) {
+    const icon = entry.platformIcon ? `<i class="${entry.platformIcon}"></i> ` : '';
+    return entry.platformLink
+      ? `<a class="vid-link platform" href="${entry.platformLink}" target="_blank" rel="noopener">${icon}${entry.platform}</a>`
+      : `<span class="vid-link platform">${icon}${entry.platform}</span>`;
+  }
 
   function getYouTubeId(url) {
     const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);

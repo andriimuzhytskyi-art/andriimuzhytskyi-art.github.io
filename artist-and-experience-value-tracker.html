@@ -18,13 +18,15 @@
 <body class="loading">
 
 <!-- Header -->
-<header class="site-header">
-  <a href="/" class="site-title">Andrii Muzhytskyi Art</a>
+<header class="site-header site-header--center">
+  <a href="/" class="back-link" data-back><i class="ri-arrow-left-line"></i> Back</a>
+
+  <!-- Tracker -->
+  <div class="header-center">
+    <div data-include="/includes/tracker.html"></div>
+  </div>
 
   <div class="header-right">
-    <!-- Tracker -->
-    <div data-include="/includes/tracker.html"></div>
-
     <button type="button" class="header-menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
       <i class="ri-more-2-fill"></i>
     </button>
@@ -266,9 +268,6 @@
   </div>
 
 
-  <!-- Links -->
-  <div data-include="/includes/links.html"></div>
-
   <!-- Footer -->
   <div data-include="/includes/footer-amart.html"></div>
 
@@ -395,6 +394,19 @@
     }, 100);
   });
 </script>
+
+    <!-- Back link -->
+    <script>
+      document.querySelectorAll("[data-back]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const ref = document.referrer;
+          if (ref && new URL(ref).origin === location.origin && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        });
+      });
+    </script>
 
 </body>
 </html>
