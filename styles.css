@@ -1534,12 +1534,11 @@ body.choice-page {
 
 .social-links a.upwork:hover         { color: #14A800; }
 .social-links a.freelancehunt:hover  { color: #ffbb17; }
-.social-links a.designenlassen:hover { color: #1fbf86; }
 .social-links a.designs99:hover      { color: #FE5F50; }
 
-.journal-entry .meta span.vid-link.platform { font-weight: 400; }
+.journal-entry .meta span.vid-link.platform { font-weight: 400; cursor: default; }
 
-.journal-entry .vid-link.platform:hover { color: #2E6EBA; }
+.journal-entry a.vid-link.platform:hover { color: #2E6EBA; }
 
 /* ---------- Painter / Designer switch ---------- */
 
