@@ -1,5 +1,24 @@
 [
   {
+    "date": "07/12/2026",
+    "event": "<strong>New portfolio project: PRIYAVA</strong><br>A hand-drawn e-book cover for a metaphysical novel, from the first pencil sketch to the final vector.",
+    "link": "",
+    "image": "/gallery/journal/19-11-2026_Priyava-Book-Cover.webp",
+    "platforms": [
+      {
+        "platform": "Behance",
+        "platformLink": "https://www.behance.net/gallery/259606359/PRIYAVA-E-book-Cover-Design",
+        "platformIcon": ""
+      },
+      {
+        "platform": "Dribbble",
+        "platformLink": "https://dribbble.com/shots/27956024-PRIYAVA-E-book-Cover-Design",
+        "platformIcon": ""
+      }
+    ],
+    "note": ""
+  },
+  {
     "date": "28/11/2026 – 02/12/2026",
     "event": "<strong>Coaching Flyer. Print Design</strong><br>Multi-page A5 flyer for a personal coaching service.",
     "link": "",

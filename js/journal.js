@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.youtube ? `<button type="button" class="vid-link yt" data-yt="${entry.youtube}"><i class="ri-youtube-fill"></i> Video</button>` : '',
         entry.tiktok ? `<a class="vid-link tt" href="${entry.tiktok}" target="_blank" rel="noopener"><i class="ri-tiktok-fill"></i> Video</a>` : '',
         entry.platform ? platformLink(entry) : '',
+        ...(entry.platforms || []).map(platformLink),
         entry.note ? `<span>${entry.note}</span>` : ''
       ].filter(Boolean);
 
@@ -70,7 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loadMoreBtn = document.getElementById('load-more');
   if (loadMoreBtn) loadMoreBtn.addEventListener('click', showNextEntries);
 
-  // Link to the work on a platform (e.g. Freelancehunt); icon is optional
+  // Link to the work on a platform (e.g. Freelancehunt); icon is optional.
+  // For several links, use "platforms": [{ platform, platformLink, platformIcon }]
   function platformLink(entry) {
     const icon = entry.platformIcon ? `<i class="${entry.platformIcon}"></i> ` : '';
     return entry.platformLink
